@@ -1,0 +1,7 @@
+services:
+  cubesat-obc:
+    build: .
+    container_name: cubesat-obc
+    ports:
+      - "1234:1234"
+    restart: always

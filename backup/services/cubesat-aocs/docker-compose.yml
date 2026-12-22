@@ -1,0 +1,9 @@
+# CubeSat AOCS — Attitude & Orbit Control telemetry/config service (AV-08).
+# Single-service deployment (build context = this directory).
+services:
+  cubesat-aocs:
+    build: .
+    container_name: cubesat-aocs
+    ports:
+      - "2200:2200"
+    restart: always

@@ -1,0 +1,7 @@
+services:
+  sat-uplink:
+    build: .
+    container_name: sat-uplink
+    ports:
+      - "9000:9000"
+    restart: always

@@ -1,0 +1,21 @@
+services:
+  cubesat-eps:
+    build: ./controller
+    container_name: cubesat-eps
+    ports:
+      - "2300:2300"
+    environment:
+      - EPS_MASTER_KEY=PACK-MASTER-7731-A9F3
+    restart: always
+  eps-console:
+    build: ./hmi
+    container_name: eps-console
+    ports:
+      - "2301:2301"
+    environment:
+      - EPS_CTRL_HOST=cubesat-eps
+      - EPS_CTRL_PORT=2300
+      - EPS_MASTER_KEY=PACK-MASTER-7731-A9F3
+    depends_on:
+      - cubesat-eps
+    restart: always

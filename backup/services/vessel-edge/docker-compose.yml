@@ -1,0 +1,18 @@
+# Vessel Client Edge Gateway — telemetry buffer + antenna diagnostics HMI (AV-03).
+# Single-service deployment (build context = this directory).
+services:
+  vessel-edge:
+    build: .
+    container_name: vessel-edge
+    ports:
+      - "8080:8080"
+    environment:
+      # Cross-stack relay target. Best-effort (try/except); no HQ on this box, so
+      # the relay simply no-ops. The flag lives ONLY in this service's store.
+      - HISTORIAN_URL=http://127.0.0.1:8001
+    volumes:
+      - edge_data:/data
+    restart: always
+
+volumes:
+  edge_data:

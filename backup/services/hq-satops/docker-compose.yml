@@ -1,0 +1,7 @@
+services:
+  hq-satops:
+    build: .
+    container_name: hq-satops
+    ports:
+      - "8085:8085"
+    restart: always

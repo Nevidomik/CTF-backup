@@ -1,0 +1,7 @@
+services:
+  hq-keyvault:
+    build: .
+    container_name: hq-keyvault
+    ports:
+      - "8002:8002"
+    restart: always
